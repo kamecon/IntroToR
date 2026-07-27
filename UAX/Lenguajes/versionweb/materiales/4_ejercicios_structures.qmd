@@ -1,0 +1,120 @@
+---
+title: "Actividad: Funciones"
+format: html
+---
+
+## Instrucciones
+
+1. **Crea un nuevo proyecto** en RStudio.
+2. Responde las siguientes preguntas en un documento de quarto, comentando claramente tu código.
+
+## Ejercicios
+
+### 1. Creación de métodos y clases
+
+Para poder crear métodos básicos en R, solo es necesario saber escribir funciones personalizadas, veremos un ejemplo con el siguiente ejercicio.
+
+Primero, vamos a crear un vector aleatorio
+
+```{r}
+#| eval: false
+
+set.seed(1234)
+vector0 <- runif(n = 20, 1, max = 80)
+
+```
+
+Imprimamos el vector en la consola usando la función `print`
+
+```{r}
+#| eval: false
+
+print(vector0)
+
+```
+
+- ¿Cuál es la clase del objeto `vector 0`?
+
+Vamos a asignarle una nueva clase al objeto `vector 0`, llamaremos esa clase con su nombre, en la siguiente plantilla usaré el mío, use el suyo en la entrega
+
+```{r}
+#| eval: false
+
+class(vector0) <- "kamal"
+
+```
+
+Vamos a crear un método asociado a la función genérica `print` para esta nueva clase que hemos creado. Lo vamos a hacer creando una función personalizada
+
+- Cree una función cuyo argumento sea un vector numérico, y ordene este vector de menor a mayor (use la función `order` en lugar de la función `sort`), y haga un redondeo de cada elemento del vector a cero decimales con la función `round`^[Revise en el help las funciones `floor`, `ceiling` y `trunc`]. Para que esta función sea un método de la clase que ha creado asociado a la función genérica `print`, escriba el cuerpo de la función en la siguiente plantilla. La función debe contener un `return`. Recuerde usar su nombre.
+
+```{r}
+#| eval: false
+
+print.kamal <- function(x){
+ 
+}
+
+```
+
+Vuelva a ejecutar `print(vector0)` ¿El resultado cambia?
+
+- Usando un condicional `if` y la función `stop` verifique que el vector de entrada es numérico, en caso contrario, que se detenga la ejecución de la función e imprima la función de error **"El vector no es numérico"**
+
+- Reescriba el método de manera que en lugar de imprimir el vector redondeado sin decimales y ordenados de mayor a menor, devuelva una lista con nombres con los siguientes elementos 
+  - El elemento máximo del vector (función `max`)
+  - La suma de los elementos del vector (función `sum`)
+  - El producto de los elementos del vector (buscar cuál es la función de R base que realiza esta operación)
+  - La desviación típica de los elementos del vector (buscar cuál es la función de R base que realiza esta operación)
+  
+- Asigne un `NA_real_` a los siguientes elementos del `vector 0`: 3, 11 y 16. ¿Qué ocurre ahora cuando ejecuta `print(vector0)`?
+
+Vamos a solucionar lo anterior usando el argumento _elipsis_ `...` en el método y en las funciones que hemos usado para crear la lista
+
+- ¿Cuál es el argumento que se debe usar en las funciones que hemos empleado para construir la lista para ignorar los valores `NA`?
+
+- Use el argumento _elipsis_ `...` como lo hemos empleado en clase en el argumento del método `print.kamal <- function(x, ...)` y en las funciones de la lista (`max(x, ...)`, `max(x, ...)`, ...) y ejecute la función `print(vector0, )` con el argumento de la respuesta de la pregunta anterior. ¿Resuelto el problema?
+
+- Añada el siguiente elemento a la lista (recuerde que la lista debe tener nombres): el logaritmo (función `log`) de los elementos de `vector0` mayores a 30. 
+
+¿Qué ocurre en el caso anterior con los elementos que son `NA`? ¿La función `log` tiene alguna manera de tratar los `NA`similar a las funciones de agregación `sum` y similares? Podemos resolverlo nosotros.
+
+- Usando las funciones `ifelse` y `is.na` en la solución del apartado anterior, asigne un cero a los valores de `vector0` que sean `NA`.
+
+En lugar de asignar ceros u obviar los valores `NA`, existen casos en los que es mejor sustituir estos por un valor concreto distinto de cero. Lo anterior se suele hacer con alguna función de agregación que depende del resto de los datos. En lugar de usar el argumento de las funciones estadísticas, o usar la solución del apartado anterior, vamos a usar la media o la mediana de los valores para sustituir los `NA`
+
+- Introduzca un argumento adicional `agregador` en el método que ha creado, el usuario deberá introducir la función que agregue los valores de los elementos que no sean `NA` y usar ese número para sustituir los valores `NA`. En el cuerpo de la función, antes de crear la lista, siga los siguientes pasos:
+  - detecte los valores `NA` del vector con la función `is.na`, guarde esto como un objeto `faltantes`
+  - utilice el objeto anterior para detectar los valores del vector que no son `NA`, guarde esto como un objeto `no_faltantes`
+  - cree un objeto `reemplazo`que sea igual a `agregador(no_faltantes)`
+  - reemplace los elementos  `NA`del vector con `reemplazo`
+  - Una vez realizado lo anterior ejecute lo siguiente:
+```{r}
+#| eval: false
+
+print(x = vector, agregador = mean)
+
+```
+  - repita lo anterior usando la mediana
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -257,6 +257,70 @@ length(repetido_5)
 
 ```
 
+También es posible generar vectores aletorios, que suele ser muy común en el trabajo estadistico
+
+
+```{r aleatorio}
+
+runif(n = 8, min = 10, max = 50)
+
+rnorm(n = 8, mean = 10, sd = 5)
+
+rt(n = 8, df = 10)
+
+rchisq(n = 8, df = 10)
+
+```
+
+Otras operaciones con funciones de distribuciones de probabilidad
+
+Distribución normal: (la lógica es la misma para otras distribuciones):
+
+qnorm: le das una probabilidad (por ejemplo 5%), te va a dar es el valor tal que a la derecha o a la izquierda tengas esa probabilidad
+
+```{r qnorm}
+
+qnorm(0.05) # Número tal que el 5% de probabilidad está a la izquierda
+qnorm(0.05, lower.tail = FALSE) # Número tal que el 5% de probabilidad está a la derecha
+
+```
+
+pnorm: le das un número y te da la probabilidad a la izquierda o a la derecha
+
+```{r pnorm}
+
+pnorm(1.83) # La probabilidad a la izquierda
+pnorm(1.83, lower.tail = FALSE) # La probabilidad a la derecha
+
+```
+
+Ejemplo con vectores aleatorios: simular la distribución normal
+
+A continuación creamos una población de tamaño 1.000.000 que se distribuye como una normal con media 100 y desviación estandar 15
+
+```{r ejemploNormal01}
+
+pop <- rnorm(1000000, mean = 100, sd = 15)
+
+```
+
+Representamos la población mediante un histograma. Esta es la distribución de la *población*
+
+```{r ejemploNormal02}
+
+
+hist(pop,
+     freq = FALSE,
+     breaks = 20,
+     main = "Histograma y densidad de la Población",
+     xlab = "",
+     ylab = "Frecuencia Relativa",
+     ylim = c(0,0.03))
+
+curve(dnorm(x, mean = mean(pop), sd = sd(pop)), add=TRUE, col="darkblue")
+
+```
+
 
 ## Operaciones con vectores
 

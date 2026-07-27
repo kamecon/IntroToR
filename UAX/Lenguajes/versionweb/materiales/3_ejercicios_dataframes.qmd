@@ -1,0 +1,244 @@
+---
+title: "Actividad: Data frames"
+format: html
+---
+
+## Instrucciones
+
+1. **Crea un nuevo proyecto** en RStudio.
+2. Instala y carga el paquete `evtree`.
+3. Carga el conjunto de datos `GermanCredit` con `data("GermanCredit")`.
+4. Responde las siguientes preguntas en un documento de quarto, comentando claramente tu código.
+
+## Ejercicios
+
+### 1. Revisión exhaustiva del data frame
+- Muestra las primeras 10 filas y las últimas 5 de `GermanCredit` en un solo comando combinado (puedes usar `rbind`, u otra alternativa).
+- ¿Cuántas filas contienen valores `"Bad"` en la columna `Class`? Escribe el código y el resultado.
+
+---
+
+### 2. Análisis de dimensiones y variables
+- Leer este documento acerca de [factores en R](https://www.gastonsanchez.com/R-coding-basics/2-01-factors.html)
+- Usa `summary()` para visualizar medidas estadísticas de la variable `Duration` y `housing`. **según la clase** (`Class`). ¿Qué diferencia observas entre ambas clases?
+
+---
+
+### 3. Selección múltiple y subconjuntos avanzados
+- Selecciona solo las filas que cumplen **simultáneamente**:
+  - *Purpose* igual a `"radio/television"` **o** `"car (new)"`
+  - *Age* mayor a 40 años
+  - *credit_risk* igual a `"good"`
+- Extrae en un nuevo data frame las columnas `Amount`, `Duration`, `Age` y `Purpose` para estas observaciones y muestra las 7 primeras filas.
+
+---
+
+### 4. Selección por posición y modificación
+- Extrae las filas impares entre la 31 y la 67 (es decir, 31, 33, 35, ...) y columnas 2 a 8. 
+- En este subconjunto, **renombra** la segunda columna con el nombre `"NuevaColumna"`, reemplazando su nombre original.
+- Muestra las primeras 3 filas.
+
+---
+
+### 5. Creación y cálculo de variables derivadas
+- Crea una nueva columna llamada `PagoMensual` que sea igual al valor de `Amount` dividido por `Duration`.
+- A partir del data frame original, calcula el **promedio de `PagoMensual`** solo para los registros cuyo propósito 
+(Purpose) sea `"education"` y `credit_risk` sea `"good"`.
+
+---
+
+### 6. Ordenamiento y extracción de extremos
+- Ordena **descendentemente** el data frame por la columna `Amount` y, de los 10 créditos con mayor importe, muestra solo las columnas `Amount`, `Purpose`, `Age`, `Class` y `Duration`.
+
+---
+
+### 7. Identificación de NA's
+
+- ¿Cómo identificarías y contarías los valores faltantes (NA) en cada columna del dataset GermanCredit? Escribe un ejemplo de código R y comenta cómo interpretar su resultado.
+
+---
+
+### 8. Estadísticos descriptivos
+
+- ¿Utilizando la columna `Amount` de GermanCredit, cómo calcularías la media aritmética y la media recortada al 10%?. Explica en qué consiste la diferencia entre ambas y en qué situaciones puede ser útil la media recortada.
+- Si quisieras conocer las frecuencias absolutas y relativas de los valores de la variable `Purpose` en GermanCredit, ¿qué funciones usarías y cómo interpretar los resultados?**
+- ¿Cómo calcularías la correlación entre las variables `Age` y `Duration` en GermanCredit, asegurando que se excluyan los posibles valores NA? ¿Por qué es importante este paso en el análisis?
+
+---
+
+
+
+<!-- ## Soluciones a los 8 ejercicios de la actividad GermanCredit (intermedio-alto) -->
+
+<!-- > Carga previa para todos los ejercicios: -->
+<!-- ```r -->
+<!-- # Instalar si es necesario -->
+<!-- # install.packages("caret") -->
+<!-- library(caret) -->
+<!-- data("GermanCredit") -->
+<!-- ``` -->
+<!-- ----- -->
+
+<!-- ### 1. Revisión exhaustiva del data frame -->
+
+<!-- #### a) -->
+<!-- ```r -->
+<!-- prim_10 <- head(GermanCredit, 10) -->
+<!-- ult_5 <- tail(GermanCredit, 5) -->
+<!-- rbind(prim_10, ult_5) -->
+<!-- ``` -->
+
+<!-- #### b) -->
+<!-- ```r -->
+<!-- sum(GermanCredit$Class == "Bad") -->
+<!-- # Resultado: número de filas donde la clase es "Bad" -->
+<!-- ``` -->
+
+<!-- --- -->
+
+<!-- ### 2. Análisis de dimensiones y variables -->
+
+<!-- #### a) -->
+<!-- ```r -->
+<!-- tipos <- sapply(GermanCredit, class) -->
+<!-- num_vars <- names(tipos[tipos %in% c("numeric", "integer")]) -->
+<!-- fac_vars <- names(tipos[tipos == "factor"]) -->
+<!-- cat("Variables numéricas:", length(num_vars), "\n", num_vars, "\n") -->
+<!-- cat("Variables factor:", length(fac_vars), "\n", fac_vars, "\n") -->
+<!-- ``` -->
+
+<!-- #### b) -->
+<!-- ```r -->
+<!-- by(GermanCredit$Duration, GermanCredit$Class, summary) -->
+<!-- # Alternativamente, tapply o aggregate: -->
+<!-- aggregate(Duration ~ Class, data = GermanCredit, summary) -->
+<!-- ``` -->
+<!-- *Respuesta textual: Compara los resúmenes y describe (mayor/menor duración media, etc.).* -->
+
+<!-- --- -->
+
+<!-- ### 3. Selección múltiple y subconjuntos avanzados -->
+
+<!-- ```r -->
+<!-- filtro <- (GermanCredit$Purpose %in% c("radio/tv", "car")) & -->
+<!--           (GermanCredit$Age > 40) & -->
+<!--           (GermanCredit$Class == "Good") -->
+
+<!-- subtab <- GermanCredit[filtro, c("Amount", "Duration", "Age", "Purpose")] -->
+<!-- head(subtab, 7) -->
+<!-- ``` -->
+
+<!-- --- -->
+
+<!-- ### 4. Selección por posición y modificación -->
+
+<!-- ```r -->
+<!-- filas <- seq(31, 67, by = 2) -->
+<!-- cols <- 2:8 -->
+<!-- sub2 <- GermanCredit[filas, cols] -->
+<!-- colnames(sub2)[2] <- "NuevaColumna" -->
+<!-- head(sub2, 3) -->
+<!-- ``` -->
+
+<!-- --- -->
+
+<!-- ### 5. Creación y cálculo de variables derivadas -->
+
+<!-- ```r -->
+<!-- GermanCredit$PagoMensual <- GermanCredit$Amount / GermanCredit$Duration -->
+
+<!-- # Promedio para "education" y "Good" -->
+<!-- subset_edu_good <- subset(GermanCredit, Purpose == "education" & Class == "Good") -->
+<!-- mean(subset_edu_good$PagoMensual) -->
+<!-- ``` -->
+
+<!-- --- -->
+
+<!-- ### 6. Filtrado, eliminación y conteo de NA -->
+
+<!-- ```r -->
+<!-- gc2 <- GermanCredit -->
+<!-- dim_antes <- nrow(gc2) -->
+<!-- gc2 <- gc2[!is.na(gc2$CheckingAccountStatus.lt.0), ] -->
+<!-- dim_despues <- nrow(gc2) -->
+<!-- filas_elim <- dim_antes - dim_despues -->
+<!-- filas_elim -->
+<!-- ``` -->
+
+<!-- --- -->
+
+<!-- ### 7. Ordenamiento y extracción de extremos -->
+
+<!-- ```r -->
+<!-- GC_ord <- GermanCredit[order(-GermanCredit$Amount), ] -->
+<!-- head(GC_ord[, c("Amount", "Purpose", "Age", "Class", "Duration")], 10) -->
+<!-- ``` -->
+
+<!-- --- -->
+
+<!-- ### 8. Resumen agrupado con condiciones múltiples -->
+
+<!-- ```r -->
+<!-- promedios <- aggregate(Amount ~ Purpose + Class, data = GermanCredit, mean) -->
+<!-- promedios -->
+
+<!-- # Combinación con promedio más alto -->
+<!-- max_prom <- promedios[which.max(promedios$Amount), ] -->
+<!-- max_prom -->
+<!-- ``` -->
+<!-- --- -->
+
+
+<!-- **Solución:** -->
+
+<!-- ```r -->
+<!-- # Resumen global del data frame -->
+<!-- summary(GermanCredit) -->
+<!-- ``` -->
+
+<!-- **Explicación:**   -->
+<!-- - `summary(GermanCredit)` te regresa, para cada variable numérica: mínimo, máximo, media, cuartiles y para las variables  -->
+<!-- de tipo factor: frecuencia de las categorías. -->
+<!-- - Revisando los resultados puedes detectar: -->
+<!--     - **Valores atípicos** si hay mucha dispersión entre mínimo y máximo o si los cuartiles están muy separados. -->
+<!--     - Columnas con distribución **inusual** si una categoría domina en los factores, o si la media está lejos de los  -->
+<!-- cuartiles. -->
+
+<!-- --- -->
+
+<!-- ### 4. Si quisieras conocer las frecuencias absolutas y relativas de los valores de la variable `Purpose` en  -->
+<!-- GermanCredit, ¿qué funciones usarías y cómo interpretar los resultados? -->
+
+<!-- **Solución:** -->
+
+<!-- ```r -->
+<!-- # Frecuencia absoluta -->
+<!-- tabla_purpose <- table(GermanCredit$Purpose) -->
+<!-- tabla_purpose -->
+
+<!-- # Frecuencia relativa (proporción) -->
+<!-- prop_purpose <- prop.table(tabla_purpose) -->
+<!-- prop_purpose -->
+<!-- ``` -->
+
+<!-- **Interpretación:**   -->
+<!-- - `table()` te indica cuántos registros hay en cada categoría de `Purpose` (absoluta). -->
+<!-- - `prop.table()` te muestra el porcentaje respecto al total para cada categoría (relativa). -->
+<!-- - Así puedes ver cuál es el propósito de crédito más frecuente y su peso proporcional en el conjunto de datos. -->
+
+<!-- --- -->
+
+<!-- ### 5. ¿Cómo calcularías la correlación entre las variables `Age` y `Duration` en GermanCredit, asegurando que se  -->
+<!-- excluyan los posibles valores NA? ¿Por qué es importante este paso en el análisis? -->
+
+<!-- **Solución:** -->
+
+<!-- ```r -->
+<!-- correlacion <- cor(GermanCredit$Age, GermanCredit$Duration, use = "complete.obs") -->
+<!-- correlacion -->
+<!-- ``` -->
+
+<!-- **Explicación:**   -->
+<!-- - El argumento `use = "complete.obs"` indica a R que solo utilice las filas donde **ambas variables no sean NA**. -->
+<!-- - Es fundamental porque si existen valores faltantes, omitirlos evita errores y asegura que la correlación calculada es  -->
+<!-- válida para los casos comparables. -->

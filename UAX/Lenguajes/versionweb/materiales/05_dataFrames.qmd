@@ -105,17 +105,17 @@ summary(mtcars)
 
 ```
 
-Existen otras versiones de `summary` fuera de R base, elaboradas por otras personas (luego hablaremos de las librerías)
+<!-- Existen otras versiones de `summary` fuera de R base, elaboradas por otras personas (luego hablaremos de las librerías) -->
 
-La función`skim` de la librería `skimr` aporta más información que `summary`
+<!-- La función`skim` de la librería `skimr` aporta más información que `summary` -->
 
-```{r df11, warning=FALSE}
+<!-- ```{r df11, warning=FALSE} -->
 
-#install.packages("skimr")
-library(skimr)
-skim(mtcars)
+<!-- install.packages("skimr") -->
+<!-- library(skimr) -->
+<!-- skim(mtcars) -->
 
-```
+<!-- ``` -->
 
 ## Manipulación de datos
 
@@ -155,7 +155,7 @@ mtcars[ , 4]
 
 ```
 
-Tambien podemos obtener la información por columna usando el nombre de la misma
+También podemos obtener la información por columna usando el nombre de la misma
 
 ```{r df15}
 
@@ -286,3 +286,159 @@ En orden descendente
 mtcars[order(-mtcars$mpg), ]
 
 ```
+
+
+# Estadísticas descriptivas
+
+El primer paso en casi cualquier análisis de datos es describir los datos utilizando medidas descriptivas básicas (o avanzadas).
+
+El análisis descriptivo nos permite capturar varios aspectos:
+
+* La evolución de las variables: ¿las variables tienden a cambiar mucho ya sea una observación en la dimensión temporal o a través de distintas observaciones? ¿la evolución es conjunta en relación al resto de variables? ¿existe un comportamiento sistemático en el patrón de variación conjunta o individual? ¿dicho comportamiento sistemático depende de la naturaleza o característica intrínseca de la variable?
+
+* La existencia de datos faltantes o incompletos en nuestro conjunto de datos
+
+* Detección de datos atípicos
+
+* Identificar potenciales errores de omisión
+
+R base incluye una familia de funciones que nos permite calcular estadísticas descriptivas tanto para datos individuales (típicamente representados por un vector) como para datos agrupados.
+
+En esta sección, cubriremos las funciones principales.
+
+## Datos numéricos
+
+En un flujo típico de análisis de datos, a menudo necesitamos calcular medidas descriptivas específicas. A continuación, mostramos una lista no exhaustiva de funciones que calculan estadísticas descriptivas básicas:
+
+```{r descriptive}
+
+mean(mtcars$mpg)      # Media
+median(mtcars$mpg)    # Mediana
+min(mtcars$mpg)       # Mínimo
+max(mtcars$mpg)       # Máximo
+range(mtcars$mpg)     # Máximo y mínimo
+var(mtcars$mpg)       # Varianza
+sd(mtcars$mpg)        # Desviación estándar 
+IQR(mtcars$mpg)       # Rango Intercuartil 
+quantile(x = mtcars$mpg, probs = 0.5)        # Percentil 50
+quantile(x = mtcars$mpg, probs = 0.25)       # Percentil 25
+quantile(x = mtcars$mpg, probs = 0.75)       # Percentil 75
+quantile(x = mtcars$mpg)                     # Cuantiles
+quantile(x = mtcars$mpg, probs = c(0.15, 0.68, 0.83))   # Cuantiles personalizados
+
+```
+
+La función `mean()` tiene dos argumentos adicionales. Uno de ellos, `trim`, nos permite usar solo una fracción (entre 0 y 0.5) de las observaciones. Estas observaciones se _recortan_ desde ambos extremos antes de calcular la media. Por ejemplo, el siguiente código excluye el 10% de los valores más altos y más bajos:
+
+
+```{r mean}
+
+mean(mtcars$mpg, trim = 0.1)
+
+mean(mtcars$mpg)
+
+```
+
+Vamos a usar un nuevo conjunto de datos, `airquality`
+
+```{r airquality}
+
+head(airquality)
+
+```
+
+Para introducir cómo manejar los valores faltantes _missing values_.  Aplicamos la función `summary()` al conjunto de datos:
+
+```{r airquality 2}
+
+summary(airquality)
+
+```
+
+En este caso, tenemos valores `NA` (faltantes) en dos columnas. Como puedes observar, la función `summary()` nos ayuda a identificar estos valores y proporciona el conteo de los mismos.
+
+En R, la mayoría de las funciones estadísticas no manejan los valores faltantes por defecto en sus cálculos. Es importante aprender cómo tratarlos para evitar errores o resultados incorrectos en los análisis. 
+
+```{r mean2}
+
+mean(airquality$Ozone)
+median(airquality$Ozone)
+sd(airquality$Ozone)
+
+```
+
+Para abordar esto, la mayoría de las funciones estadísticas en R incluyen un argumento `na.rm`, que indica a la función que ignore los valores `NA`. Esto no solo se aplica a la función `mean()`, sino también a muchas otras funciones.
+
+```{r mean3}
+
+mean(airquality$Ozone, na.rm = TRUE)
+median(airquality$Ozone, na.rm = TRUE)
+sd(airquality$Ozone, na.rm = TRUE)
+
+```
+
+La función `mean()` calcula la media aritmética, pero también podemos calcular la media ponderada utilizando la función `weighted.mean()`. Esta función requiere un vector numérico de pesos que tenga la misma longitud que el vector de entrada, especificando el peso para cada elemento.
+
+```{r mean4}
+
+set.seed(123)
+vector_one <- rnorm(n = 5, mean = 10, sd = 2)
+w <- runif(n = 5, min = 0, max = 0.2)
+
+vector_one
+w
+
+mean(vector_one)
+weighted.mean(x = vector_one, w = w)
+
+```
+
+Otra forma de resumir los datos es analizando las frecuencias absolutas y relativas. En el paquete base de R, podemos calcular ambas utilizando las funciones `table()` y `prop.table()`.
+
+```{r prop}
+
+table(mtcars$cyl)
+prop.table(mtcars$cyl)
+
+```
+
+La función `prop.table()` nos da la proporción relativa para cada elemento de un vector, lo cual no es la vista estándar a la que estamos acostumbrados. Para obtener la vista estándar (proporción por clase de elemento), usamos como argumento el resultado de la función `table()`.
+
+```{r prop2}
+
+prop.table(table(mtcars$cyl))
+
+```
+
+La función `cor()` cuantifica la correlación entre dos variables.  
+
+```{r cor}
+
+cor(mtcars$mpg, mtcars$hp)
+
+```
+
+Si trabajamos con una tabla numérica, también podemos calcular correlaciones entre múltiples pares de variables.  
+
+```{r cor2}
+
+cor(mtcars)
+
+```
+
+Cuando tenemos valores `NA`
+
+```{r cor3}
+
+cor(airquality)
+
+```
+
+Podemos ignorar las observaciones con `NA` utilizando el argumento `use`.
+
+```{r cor4}
+
+cor(airquality, use = "complete.obs")
+
+```
+

@@ -1,0 +1,92 @@
+---
+title: "Descripción del conjunto de datos German Credit"
+format: html
+---
+
+Un data frame que contiene 1.000 observaciones sobre 21 variables.
+
+**status**  
+Variable de tipo factor que indica el estado de la cuenta corriente existente, con niveles:  
+... < 0 DM, 0 <= ... < 200 DM, ... >= 200 DM / salario durante al menos 1 año y sin cuenta corriente.
+
+**duration**  
+Duración en meses.
+
+**credit_history**  
+Variable de tipo factor que indica el historial crediticio, con niveles:  
+no se han tomado créditos/todos los créditos pagados puntualmente,  
+todos los créditos en este banco pagados puntualmente,  
+créditos existentes pagados puntualmente hasta ahora,  
+retraso en pagos en el pasado  
+y cuenta crítica/otros créditos existentes.
+
+**purpose**  
+Variable de tipo factor que indica el propósito del crédito, con niveles:  
+coche (nuevo), coche (usado), muebles/equipamiento, radio/televisión,  
+electrodomésticos, reparaciones, educación, reciclaje profesional, negocio y otros.
+
+**amount**  
+Importe del crédito.
+
+**savings**  
+Factor. Cuenta de ahorros/bonos, con niveles:  
+... < 100 DM, 100 <= ... < 500 DM, 500 <= ... < 1000 DM, ... >= 1000 DM  
+y desconocido/sin cuenta de ahorros.
+
+**employment_duration**  
+Factor ordenado que indica la duración del empleo actual, con niveles:  
+desempleado, ... < 1 año, 1 <= ... < 4 años, 4 <= ... < 7 años  
+y ... >= 7 años.
+
+**installment_rate**  
+Tasa de cuota como porcentaje del ingreso disponible.
+
+**personal_status_sex**  
+Variable de tipo factor que indica estado civil y sexo, con niveles:  
+hombre: divorciado/separado,  
+mujer: divorciada/separada/casada,  
+hombre: soltero,  
+hombre: casado/viudo  
+y mujer: soltera.
+
+**other_debtors**  
+Factor. Otros deudores, con niveles: ninguno, co-solicitante y garante.
+
+**present_residence**  
+Residencia actual desde hace (en años).
+
+**property**  
+Variable de tipo factor que indica la propiedad de mayor valor del cliente, con niveles:  
+bienes inmuebles, acuerdo de ahorro para vivienda/seguro de vida, coche u otros  
+y desconocido/sin propiedades.
+
+**age**  
+Edad del cliente.
+
+**other_installment_plans**  
+Variable de tipo factor que indica otros planes de pago a plazos, con niveles: banco, tiendas y ninguno.
+
+**housing**  
+Variable de tipo factor que indica la vivienda, con niveles: alquiler, propia y gratuita.
+
+**number_credits**  
+Número de créditos existentes en este banco.
+
+**job**  
+Factor que indica la situación laboral, con niveles:  
+desempleado/no cualificado – no residente,  
+no cualificado – residente,  
+empleado/funcionario cualificado  
+y directivo/autónomo/empleado altamente cualificado/alto cargo.
+
+**people_liable**  
+Número de personas a cargo para las cuales el cliente es responsable de manutención.
+
+**telephone**  
+Variable binaria que indica si el cliente tiene un número de teléfono registrado.
+
+**foreign_worker**  
+Variable binaria que indica si el cliente es un trabajador extranjero.
+
+**credit_risk**  
+Variable binaria que indica el riesgo crediticio, con niveles bueno y malo.
