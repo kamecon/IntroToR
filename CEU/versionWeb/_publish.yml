@@ -1,4 +1,6 @@
 - source: project
   quarto-pub:
     - id: 87dbfff2-fd10-456a-a68e-a806d9044cf1
-      url: 'https://r-trainings.quarto.pub/desarrollo-de-un-proyecto-a-gran-escala-usando-r-(y-otras-cosas-figaro'
+      url: https://r-trainings.quarto.pub/desarrollo-de-un-proyecto-a-gran-escala-usando-r-(y-otras-cosas-figaro
+    - id: bc5d27b3-a49c-40d1-85de-cd58e03d039d
+      url: https://kamecon50.quarto.pub/desarrollo-de-un-proyecto-a-gran-escala-usando-r-(y-otras-cosas-figaro

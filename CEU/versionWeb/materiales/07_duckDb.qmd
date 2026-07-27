@@ -88,7 +88,7 @@ con <-dbConnect(duckdb(), shutdown = TRUE)
 ## Registrar nuestro conjunto de datos parquet como una tabla en la conexión (y asignarlo
 ## a un objeto que R pueda entender)
 # nyc = tbl(con, "nyc-taxi/**/*.parquet") # funciona, pero es más seguro usar la función read_parquet
-nyc <-tbl(con, "read_parquet('nyc-taxi/year=2012/**/*.parquet', hive_partitioning = true)")
+nyc <-tbl(con, "read_parquet('C:/Users/X2974067/Documents/nyc-taxi/year=2012/**/*.parquet', hive_partitioning = true)")
 ```
 
 ## Primer ejemplo
