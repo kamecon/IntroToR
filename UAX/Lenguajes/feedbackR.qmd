@@ -1,0 +1,165 @@
+---
+title: "Untitled"
+format: docx
+---
+
+Trabajaremos con el conocido conjunto de datos de precios de viviendas en Boston, de Harrison y Rubinfeld (1978). Los datos están disponibles en la librería `MASS`. Contiene \(n = 506\) observaciones y 14 variables medidas en los distritos censales del área metropolitana de Boston.
+
+Las variables del conjunto de datos son las siguientes:
+
+**crim**  
+tasa de criminalidad per cápita por ciudad/pueblo.
+
+**zn**  
+proporción de suelo residencial zonificado para lotes de más de 25,000 pies cuadrados.
+
+**indus**  
+proporción de acres de negocios no minoristas por ciudad/pueblo.
+
+**chas**  
+variable ficticia (dummy) del río Charles (= 1 si el sector censal limita con el río; 0 en caso contrario).
+
+**nox**  
+concentración de óxidos de nitrógeno (partes por 10 millones).
+
+**rm**  
+número promedio de habitaciones por vivienda.
+
+**age**  
+proporción de unidades ocupadas por sus propietarios construidas antes de 1940.
+
+**dis**  
+media ponderada de las distancias a cinco centros de empleo de Boston.
+
+**rad**  
+índice de accesibilidad a autopistas radiales.
+
+**tax**  
+tasa completa del impuesto a la propiedad por cada 10000 dólares.
+
+**ptratio**  
+relación alumno-profesor por ciudad/pueblo.
+
+**black**  
+\(1000(Bk - 0.63)^2\), donde **Bk** es la proporción de población negra por ciudad/pueblo.
+
+**lstat**  
+estatus bajo de la población (porcentaje).
+
+**medv**  
+valor mediano de las viviendas ocupadas por sus propietarios en miles de dólares (en miles de dólares).
+
+Instale y cargue la librería `MASS` para acceder al conjunto de datos _Boston_ (al escribir `Boston` en la consola ya se debería acceder al data frame).
+
+
+1. Escriba una función basado en la siguiente plantilla, cuyo argumento sea una columna de un data frame y devuelva un vector con nombres con los siguientes elementos: el valor mínimo, el valor máximo, la media, la mediana y la desviación estándar de la columna. Recuerde utilizar el argumento `na.rm = TRUE` en las funciones que lo requieran para ignorar los valores faltantes.
+
+```{r funcion_resumen_columna}
+#|eval: false
+
+resumen_columna <- function(columna) {
+  # Explique qué hace el  código aquí
+  
+  return(c())
+
+}
+```
+
+2. Cree un data frame llamado `boston_small` que contenga únicamente las variables **chas**, **rad**, **tax** y **ptratio** del conjunto de datos _Boston_. Usando la función `colnames` creé un vector `columnas` que recorrerá con un bucle en el cual aplicará una función a cada columna. La función que debe crear guardará en una lista una tabulación de cada columna utilizando la función `table`
+
+```{r boston_small}
+#|eval: false
+#|output: false
+#|error: true
+
+tabla_boston <- function(data) {
+  # Explique qué hace el código aquí
+  
+  tabla <- 
+  
+  return(tabla)
+}
+
+
+lista_tablas <- list()
+
+# columnas <- 
+
+# for (columna in columnas) {
+#   
+#   lista_tablas[[columna]] <- tabla_boston()
+# }
+
+```
+
+
+3. Utilizando la función `resumen_columna` del punto 1, aplique esta función a cada columna del data frame `boston_small` utilizando un bucle `for` y guarde los resultados en una lista llamada `resumen_boston_small`.
+
+```{r resumen_boston_small}
+
+resumen_boston_small <- list()
+
+```
+
+
+Basado en el conjunto de datos _Boston_ se estima el siguiente modelo lineal cuyo objetivo es predecir el valor mediano de las viviendas ocupadas por sus propietarios (**medv**) en función de un conjunto de variables explicativas
+
+```{r modelo}
+#|eval: false
+#|output: false
+
+modelo_Boston <- lm(medv~lstat+crim+rm+dis+black+chas+nox+rad+tax+ptratio+I(lstat^2)+I(rm^2), data = MASS::Boston)
+
+resumen_modelo <- summary(modelo_Boston)
+
+resumen_modelo
+
+```
+
+El objeto `resumen_modelo` contiene un resumen del modelo estimado, incluyendo los coeficientes estimados, errores estándar, valores t y p-valores  para cada variable explicativa. Además, proporciona estadísticos de ajuste del modelo como el R-cuadrado y el R-cuadrado ajustado.
+
+En este punto no hace falta ni entender el modelo ni interpretar los resultados, vamos a utilizar el resumen para repasar como extraer información relevante de un modelo lineal en R, partiendo del conocimiento acerca de vectores, matrices, listas y data frames vistos en clase.
+
+Veamos que tipo de objeto es `resumen_modelo` utilizando la función `typeof()`
+
+```{r tipo}
+#|eval: false
+#|output: false
+
+typeof(resumen_modelo)
+
+```
+
+Observamos que es una lista, utilizaremos nuestro conocimiento de listas para extraer información relevante del modelo.
+
+4. Extraiga los coeficientes estimados del modelo y guárdelos en un objeto llamado `coeficientes_estimados`. Utilice la función `names()` para ver los nombres de los elementos de la lista `resumen_modelo` y así identificar el elemento que contiene los coeficientes como `coefficients`.
+
+5. ¿Cuál es la clase del objeto `coeficientes_estimados`? Utilice la función `class()` para averiguarlo. Una vez determinada la clase, cree un objeto similar llamado `resumen_coeficientes` que contenga solo la columnas `Estimate` y `Pr(>|t|)`, excluyendo la fila `(Intercept)`. Recordará de otras asignaturas por qué esta nueva matriz es suficiente para interpretar los coeficientes del modelo.
+
+6. Usando un bucle genere un vector que contenga solo el valor de los coeficientes estimados que tengan un impacto negativo sobre el valor mediano de la vivienda. El bucle solo debe recorrer la columna de interés y usar un condicional.
+
+Cree un data frame llamado `df_coeficientes` que contenga los coeficientes estimados, errores estándar, valores t y p-valores. Utilice la función `as.data.frame()` para convertir el objeto `coeficientes_estimados` en un data frame. 
+
+7. A partir del data frame `df_coeficientes`, seleccione solo las variables que tienen un efecto positivo sobre el valor mediano de las viviendas y cuyo p-valor (`Pr(>|t|)`) sea menor a 0.001. Ordene ascendentemente el data frame de manera que el mayor efecto se vea en la primera fila y así sucesivamente.
+
+8. Calcule la matriz de correlaciones entre todas las variables del conjunto de datos _Boston_. Luego, extraiga la correlación entre las variables **lstat** y **medv**.
+
+9. Repita el paso 7 pero esta vez para las variables que tengan un efecto negativo sobre el valor mediano de las viviendas. Cree un solo data frame a partir de este y el generado en el paso 7, _apilando_ los dos data frames usando la función correspondiente.
+
+Cree una base de datos en memoria utilizando la librería `DBI` y `RSQLite`. Conéctese a la base de datos y verifique la conexión.
+
+```{r sql01}
+#|eval: false
+#|output: false
+
+library(DBI, RSQLite)
+
+con <- dbConnect(RSQLite::SQLite(), dbname = ":memory:")
+
+```
+
+10. Cree una tabla llamada `boston_table` en la base de datos en memoria que contenga el conjunto de datos _Boston_. Primero, guarde el data frame como un csv usando la función `write.csv` y luego use la función correspondiente para crear la tabla en la base de datos.
+
+Una vez creada la base de datos, repita el paso 7 pero esta vez utilizando SQL. Guarde el resultado en un data frame llamado `sql_coeficientes_positivos`.
+
+

@@ -1,0 +1,377 @@
+---
+title: "Estructuras de datos y regresion con precios de viviendas"
+format: docx
+---
+
+En esta actividad trabajaremos con el conjunto de datos `hprice1`, disponible en la librería `wooldridge`. El conjunto de datos contiene información sobre precios de viviendas y algunas características de cada vivienda.
+
+<!-- El objetivo principal no es interpretar en profundidad un modelo de regresión. El objetivo es observar que incluso en un análisis aparentemente mas avanzado seguimos trabajando con las estructuras básicas de R: -->
+
+<!-- - vectores -->
+<!-- - matrices -->
+<!-- - listas -->
+<!-- - data frames -->
+<!-- - clases -->
+<!-- - metodos sencillos -->
+
+<!-- En particular, veremos que un data frame esta formado por columnas que son vectores, que el resumen de un modelo lineal es una lista, y que la tabla de coeficientes de un modelo es una matriz. -->
+
+Instale y cargue la librería `wooldridge` para acceder al conjunto de datos `hprice1`.
+
+```{r cargar_datos}
+#| eval: false
+#| output: false
+
+# install.packages("wooldridge")
+library(wooldridge)
+
+data(hprice1)
+
+```
+
+Las variables principales que utilizaremos son:
+
+**price**  
+Precio de la vivienda.
+
+**lotsize**  
+Tamano del lote.
+
+**sqrft**  
+Tamano de la vivienda en pies cuadrados.
+
+**bdrms**  
+Numero de habitaciones.
+
+**colonial**  
+Variable binaria que indica si la vivienda es de estilo colonial.
+
+1. Inspeccione el conjunto de datos `hprice1` utilizando las funciones `head()`, `str()`, `dim()` y `colnames()`. Explique brevemente que información aporta cada función.
+
+
+<!-- ```{r inspeccion} -->
+<!-- #| eval: false -->
+
+<!-- head(hprice1) -->
+
+<!-- str(hprice1) -->
+
+<!-- dim(hprice1) -->
+
+<!-- colnames(hprice1) -->
+
+<!-- ``` -->
+
+
+2. Cree un vector de caracteres llamado `clases_columnas` que tenga un elemento por cada columna del data frame. El nombre de cada elemento debe ser el nombre de la columna y el valor debe ser la clase de esa columna.
+
+<!-- Use obligatoriamente: -->
+
+<!-- - `colnames()` -->
+<!-- - un bucle `for` -->
+<!-- - doble corchete `[[ ]]` -->
+<!-- - `class()` -->
+
+```{r clases_columnas}
+#| eval: false
+
+columnas_nombres <- 
+
+clases_columnas <- character(length())
+names(clases_columnas) <- 
+
+for () {
+  # Complete el codigo para guardar la clase de cada columna
+  clases_columnas[columna] <- 
+}
+
+clases_columnas
+
+```
+
+
+3. Escriba una función llamada `resumen_numerico()` cuyo argumento sea una columna numérica de un data frame. La función debe devolver un vector con nombres que contenga:
+
+- mínimo
+- máximo
+- media
+- mediana
+- desviación estándar
+- numero de valores faltantes
+
+Recuerde que debe obviar los valores faltantes a la hora de realizar los cálculos de los estadísticos
+
+```{r funcion_resumen_numerico}
+#| eval: false
+
+resumen_numerico <- function(columna) {
+  # Complete el código y devuelva un vector con nombres
+  
+  resumen <- c(
+    
+  )
+  
+  return(resumen)
+}
+
+```
+
+4. Cree una lista llamada `resumen_hprice`. Utilizando un bucle `for`, aplique la función `resumen_numerico()` a las variables `price`, `lotsize`, `sqrft`, `bdrms` y `colonial`.
+
+El nombre de cada elemento de la lista debe ser el nombre de la variable resumida.
+
+```{r lista_resumen_hprice}
+#| eval: false
+
+variables_resumen <- c("price", "lotsize", "sqrft", "bdrms", "colonial")
+
+resumen_hprice <- list()
+
+for () {
+  # Complete el código para guardar cada resumen en la lista
+ 
+}
+
+resumen_hprice
+
+```
+
+## Clases y metodos sencillos
+
+En R, muchos objetos tienen una clase. Algunas funciones genéricas, como `print()`, pueden comportarse de manera distinta dependiendo de la clase del objeto.
+
+En este apartado crearemos una clase muy sencilla para uno de nuestros resúmenes.
+
+5. Extraiga el resumen de la variable `price` desde la lista `resumen_hprice` y guárdelo en un objeto llamado `resumen_price`. Luego, ejecute `class(resumen_price)` y `print(resumen_price)`.
+
+```{r clase_resumen_antes}
+#| eval: false
+
+resumen_price <- 
+
+class(resumen_price)
+
+print(resumen_price)
+
+```
+
+6. Asigne al objeto `resumen_price` una nueva clase llamada `"resumen_hprice"`. Luego, cree un método `print.resumen_hprice()` que redondee los valores del resumen a dos decimales y los imprima conservando los nombres.
+
+Compare que ocurre al ejecutar `print(resumen_price)` antes y después de asignar la nueva clase.
+
+```{r metodo_print_resumen}
+#| eval: false
+
+class(resumen_price) <- "resumen_hprice"
+
+print.resumen_hprice <- function(x, ...) {
+  # Complete el código del método
+  
+}
+
+print(resumen_price)
+
+```
+
+## Creacion de nuevas variables
+
+7. Cree un nuevo data frame llamado `hprice1_ext` que sea una copia de `hprice1`. En este nuevo data frame, cree las siguientes columnas:
+
+- `price_sqrft`: precio dividido entre tamano de la vivienda.
+- `large_house`: variable logica que indique si `sqrft` es mayor que la mediana de `sqrft`.
+- `colonial_label`: variable de texto que tome el valor `"Colonial"` si `colonial` es igual a 1 y `"No colonial"` en caso contrario.
+
+```{r variables_derivadas}
+#| eval: false
+
+hprice1_ext <- hprice1
+
+#Cree las nuevas columnas
+
+head(hprice1_ext)
+
+```
+
+8. Compruebe la clase de las tres variables nuevas. Explique por que `price_sqrft`, `large_house` y `colonial_label` no tienen la misma clase.
+
+
+<!-- ```{r clases_variables_nuevas} -->
+<!-- #| eval: false -->
+
+<!-- class(hprice1_ext$price_sqrft) -->
+
+<!-- class(hprice1_ext$large_house) -->
+
+<!-- class(hprice1_ext$colonial_label) -->
+
+<!-- ``` -->
+
+
+## Modelos lineales y listas
+
+A continuación estimaremos tres modelos lineales. La función `lm()` estima un modelo de regresión lineal. 
+
+<!-- En esta actividad no necesitamos interpretar todos los resultados del modelo; nos interesa extraer objetos y reconocer sus estructuras. -->
+
+<!-- Se estiman los siguientes tres modelos -->
+
+```{r modelos}
+#| eval: false
+#| output: false
+
+modelo_1 <- lm(price ~ lotsize, data = hprice1_ext)
+
+modelo_2 <- lm(price ~ lotsize + sqrft + bdrms, data = hprice1_ext)
+
+modelo_3 <- lm(price ~ lotsize + sqrft + bdrms + colonial, data = hprice1_ext)
+
+```
+
+9. Guarde los modelos en una lista llamada `lista_modelos`. Los nombres de la lista deben ser `"modelo_1"`, `"modelo_2"` y `"modelo_3"`.
+
+```{r lista_modelos}
+#| eval: false
+
+lista_modelos <- 
+  
+names(lista_modelos)
+
+```
+
+10. Use `typeof()`, `class()` y `names()` para inspeccionar `summary(modelo_3)`. Verifique que tipo de estructura de datos es el resumen del modelo, y localice el elemento llamado `coefficients`.
+
+```{r resumen_modelo_lista}
+#| eval: false
+
+resumen_modelo_3 <- summary(modelo_3)
+
+
+```
+
+## Comparacion de modelos usando bucles
+
+11. Cree un data frame llamado `comparacion_modelos` con una fila por cada modelo y las siguientes columnas:
+
+- `modelo`
+- `r2_ajustado`
+- `error_residual`
+- `numero_coeficientes`
+
+Para crear este data frame use un bucle `for` que recorra `names(lista_modelos)`. Dentro del bucle, utilice `summary()` para extraer los elementos necesarios.
+
+```{r comparacion_modelos}
+#| eval: false
+
+comparacion_modelos <- data.frame(
+  modelo = names(lista_modelos),
+  r2_ajustado = NA_real_,
+  error_residual = NA_real_,
+  numero_coeficientes = NA_integer_
+)
+
+contador <- 1
+
+for (nombre_modelo in names(lista_modelos)) {
+  modelo_actual <- lista_modelos[[nombre_modelo]]
+  resumen_actual <- summary(modelo_actual)
+  
+  # Complete el resto de las columnas
+  
+  
+  contador <- contador + 1
+}
+
+comparacion_modelos
+
+```
+
+
+12. Extraiga la matriz de coeficientes del tercer modelo y guárdela en un objeto llamado `coeficientes_modelo_3`. Compruebe su clase y sus dimensiones.
+
+<!-- ```{r coeficientes_matriz} -->
+<!-- #| eval: false -->
+
+<!-- coeficientes_modelo_3 <-  -->
+
+<!-- class(coeficientes_modelo_3) -->
+
+<!-- dim(coeficientes_modelo_3) -->
+
+<!-- coeficientes_modelo_3 -->
+
+<!-- ``` -->
+
+13. Cree una nueva matriz llamada `resumen_coeficientes` que contenga solo las columnas `Estimate` y `Pr(>|t|)` de `coeficientes_modelo_3`, excluyendo la fila `(Intercept)`.
+
+```{r resumen_coeficientes}
+#| eval: false
+
+resumen_coeficientes <- 
+
+resumen_coeficientes
+
+```
+
+14. Usando un bucle `for` y un condicional `if`, cree un vector llamado `coeficientes_positivos` que contenga solo los coeficientes estimados positivos del objeto `resumen_coeficientes`.
+
+El bucle debe recorrer la columna `Estimate`.
+
+```{r coeficientes_positivos}
+#| eval: false
+
+coeficientes_positivos <- c()
+
+for (i in seq_along(resumen_coeficientes[, "Estimate"])) {
+  # Complete el condicional para guardar solo coeficientes positivos
+  
+}
+
+coeficientes_positivos
+
+```
+
+
+15. Convierta `coeficientes_modelo_3` en un data frame llamado `df_coeficientes`. Agregue una columna llamada `variable` que contenga los nombres de las filas de la matriz original. A partir de `df_coeficientes`, cree un data frame llamado `coeficientes_significativos` que contenga solo las variables cuyo p-valor sea menor que `0.05`. Excluya la fila del intercepto.
+
+
+16. Cree una base de datos en memoria con `DBI` y `RSQLite`. Escriba `df_coeficientes` como una tabla llamada `coeficientes`. Luego, use SQL para seleccionar las variables cuyo p-valor sea menor que `0.05`.
+
+<!-- ```{r sql_coeficientes} -->
+<!-- #| eval: false -->
+<!-- #| output: false -->
+
+<!-- library(DBI) -->
+<!-- library(RSQLite) -->
+
+<!-- con <- dbConnect(RSQLite::SQLite(), dbname = ":memory:") -->
+
+<!-- dbWriteTable(conn = con, name = "coeficientes", value = df_coeficientes) -->
+
+<!-- sql_coeficientes_significativos <- dbGetQuery( -->
+<!--   conn = con, -->
+<!--   statement = " -->
+<!--     SELECT * -->
+<!--     FROM coeficientes -->
+<!--     WHERE variable <> '(Intercept)' -->
+<!--       AND `Pr(>|t|)` < 0.05 -->
+<!--   " -->
+<!-- ) -->
+
+<!-- sql_coeficientes_significativos -->
+
+<!-- dbDisconnect(con) -->
+
+<!-- ``` -->
+
+<!-- ## Pregunta final -->
+
+<!-- 20. Explique con sus palabras donde aparecen en esta actividad las siguientes estructuras: -->
+
+<!-- - un vector -->
+<!-- - una matriz -->
+<!-- - una lista -->
+<!-- - un data frame -->
+<!-- - una clase -->
+<!-- - un metodo -->
+
+<!-- No es necesario dar una definicion formal. Basta con indicar un objeto concreto de la actividad y explicar por que corresponde a esa estructura. -->
