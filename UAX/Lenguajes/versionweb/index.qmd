@@ -8,10 +8,9 @@ Por Kamal Romero
 
 ------------------------------------------------------------------------
 
-🗓️ Marzo 23 - mayo 18, 2026\
-⏰ Lunes 19:00 - 21:00\
-<!-- 🏨 Hall 102/305 305 - Floor 003 \ -->
-<!-- ✍️ [pos.it/conf](http://pos.it/conf) -->
+🗓️ Octubre 16 - noviembre 30, 2026\
+⏰ Lunes 17:00 - 18:30\
+<!-- 🏨 Hall 102/305 305 - Floor 003 \ --> <!-- ✍️ [pos.it/conf](http://pos.it/conf) -->
 
 ------------------------------------------------------------------------
 
@@ -19,11 +18,9 @@ Por Kamal Romero
 
 El objetivo del presente módulo es introducir al alumno al uso de R dentro del ciclo de trabajo para el análisis de datos, con el objeto de crear herramientas que permitan la generación de valor a partir de la información cuantitativa generada por un proceso, ya sea un proceso físico derivado de la operación de dispositivo, o el generado a través de la interacción social implícita en las actividades comerciales. El presente curso es introductorio y operativo, se pretende introducir las herramientas básicas y más populares que ofrece R para poder capturar, transformar, analizar, preparar para la modelización y presentar los datos.
 
-
 ### Instructor
 
 **Kamal Romero** es científico de datos y desarrollador de R (consultor externo) en el departamento de Advanced Computing & ICT Services del Centro de Investigación Común de la Comisión Europea.
-
 
 ------------------------------------------------------------------------
 
