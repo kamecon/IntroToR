@@ -512,6 +512,17 @@ vector_5[vector_5 > 5]
 
 ```
 
+En este caso estamos usando un vector lógico como "máscara" para seleccionar los valores que queremos. Si ejecutamos `vector_5 < 5`
+
+```{r select 6_1}
+
+vector_5 < 5
+
+```
+
+Obtenemos un vector lógico. Usando esto para seleccionar elementos de un vector, se seleccionan por posición los elementos que sean `TRUE` en el vector lógico, en este caso, nos quedamos con los dos primeros elementos de un vector.
+
+
 La condición puede ser una igualdad
 
 ```{r select7}
@@ -544,7 +555,81 @@ vector_cuadrado[c("uno", "tres")]
 
 ```
 
-Más funciones aplicadas a vectores
+Una operación que nos será muy útil cuando trabajemos con data frames es poder seleccionar elementos específicos de un vector que se encuentren en un subconjunto de dicho vector.
+
+Hata ahora sabemos como seleccionar elementos concretos de un vector por su posición o que cumplan una condición lógica, asuma que tenemos el siquiente vector que representa países europeos:
+
+```{r in01}
+
+paises_EU <- c(
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI",
+  "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
+  "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"
+)
+
+paises_EU
+
+```
+
+Y deseamos filtrar aquellos países que pertenezcan a un subconjunto dado, por ejemplo "BE"  "DK"  "DE" "IT" "PL".
+
+Con las herramientas aprendidas, tendríamos que escribir 5 condiciones lógicas, pero en lugar de eso podemos usar la función `match`.
+
+En el primer argumento de la función proporcionamos los países que deseamos mantener, y en el segundo, el vector que deseamos filtrar
+
+```{r in02}
+
+match(x = c("BE",  "DK",  "DE", "IT", "PL"), table = paises_EU)
+
+
+```
+
+La función nos devuelve los índices en los cuales se encuentran localizados los elementos que deseamos localizar, podemos utilizar dichos índices para seleccionar dichos elementos
+
+```{r in03}
+
+id <- match(x = c("BE",  "DK",  "DE", "IT", "PL"), table = paises_EU)
+
+paises_EU[id]
+
+```
+
+Existe una implementación más amigable de la operación usando la función u operador binario `%in%`
+
+```{r in04}
+
+paises_EU %in% c("BE",  "DK",  "DE", "IT", "PL")
+
+```
+
+En este caso nos devuelve un vector lógico, que podemos usar para seleccionar los elementos que deseamos
+
+```{r in05}
+
+idl <- paises_EU %in% c("BE",  "DK",  "DE", "IT", "PL")
+
+paises_EU[idl]
+
+```
+
+O directamente (como haremos con los data frames)
+
+```{r in06}
+
+paises_EU[paises_EU %in% c("BE",  "DK",  "DE", "IT", "PL")]
+
+```
+
+::: {.callout-tip title="Funciones de álgebra lineal"}
+
+Investigar qué otros operadores binarios existen en R
+
+:::
+
+
+## Más funciones aplicadas a vectores
+
+Agregadores
 
 ```{r select10}
 
@@ -560,7 +645,100 @@ sum(vector_5)
 
 prod(vector_5)
 
+mean(vector_5)
+
 ```
+
+Acumuladores
+
+```{r select10_1}
+
+cumsum(vector_5)
+
+cumprod(vector_5)
+
+```
+
+Redondeo
+
+```{r redondeo}
+
+round(vector_5)
+
+#Se puede escoger el numero de dígitos
+round(vector_5, digits = 2)
+
+#Redondea hacia abajo, devolviendo el mayor entero menor o igual que el número dado
+floor(vector_5)
+
+#Redondea hacia arriba, devolviendo el menor entero mayor o igual que el número dado
+ceiling(vector_5)
+
+#Elimina la parte decimal del número
+trunc(vector_5)
+
+```
+
+Ordenar
+
+Para ordenar un vector podemos ordenar primero usando índices de posición con la función `order`
+
+```{r order}
+
+vector_6 <- sample(x = 1:30, size = 6)
+
+vector_6
+
+order(vector_6)
+
+```
+
+Order devuelve un vector de enteros que representa de manera ordenada la posición de cada elemento. En este ejemplo, el primer índice es la posición del menor elemento, el segundo índice del segundo menor y asi sucesivamente. Usamos este vector de enteros para ordenar `vector_6`
+
+```{r order2}
+
+vector_6[order(vector_6)]
+
+```
+
+Podemos hacer lo anterior directamente usando la función `sort`
+
+```{r order3}
+
+sort(vector_6)
+
+```
+
+Localizar elementos
+
+Para localizar elementos de un vector que cumplan una condición, usamos la función `which`
+
+```{r loc}
+
+vector_6
+
+which(x = vector_6 > 10)
+
+which(x = vector_6 == 17)
+
+which(x = vector_6 < 5)
+
+```
+
+La función nos devuelve un vector de enteros indicando la posición en que se encuentra(n) los valores que cumplan la condición lógica.
+
+A diferencia de la máscara empleada anteriormente usando un vector lógico, la función `which` devuelve la posición en lugar del valor localizado en esa posición.
+
+Existen dos versiones de esta función especializadas en loalizar el máximo y el mínimo de un vector
+
+```{r loc2}
+
+which.max(vector_6)
+
+which.min(vector_6)
+
+```
+
 
 # Matrices
 
@@ -683,6 +861,43 @@ A[c("fila_1", "fila_4"), 2]
 
 ```
 
+Veamos que ocurre si seleccionamos una sola fila o columna
+
+```{r matrices9_1}
+
+A[1, ]
+
+A[, 1]
+
+class(A)
+class(A[, 1])
+class(A[1, ])
+
+```
+
+Cuando seleccionamos una sola fila o columna el resultado ya no es una matriz, sino un vector.
+
+Si deseamos que nos devuelva una matriz, debemos usar el argumento `drop = FALSE`
+
+```{r matrices9_2}
+
+A[, 1, drop = FALSE]
+
+class(A[, 1, drop = FALSE])
+
+```
+
+Lo mismo ocurre si seleccionamos un solo elemento de una matriz
+
+```{r matrices9_3}
+
+A[3, 2]
+
+class(A[3, 2])
+
+A[3, 2, drop = FALSE]
+
+```
 
 Una operación que en la práctica se usa mucho, es la de crear una nueva *tabla* a partir de otra mediante la unión de filas y columnas. Esto se lleva a cabo con las funciones `rbind()` y `cbind()`
 
@@ -735,6 +950,39 @@ vector_matriz_3 <- round(runif(n = 8, min = 10, max = 50))
 rbind(matriz_1, matriz_4)
 
 ```
+
+Del mismo modo que podemos aplicar operaciones y funciones a un vector, ¿es posible hacer lo mismo con una matriz?
+
+Si extraemos una fila o una columna sin el argumento `drop = FALSE`, obtenemos un vector sobre el cual podemos aplicar cualquiera de las operaciones aprendidas en la sección anterior
+
+```{r matriz6}
+
+matriz_1
+
+matriz_1[1, ]
+
+sum(matriz_1[1, ])
+
+mean(matriz_1[1, ])
+
+```
+
+Al trabajar con una matriz, nos interesaría ser capaces de aplicar este tipo de operaciones a todas o varias de las dimensiones de la matriz de manera simultánea. Lo anterior es posible usando herramientas que nos permitan recorrer la matriz, las cuales trataremos más adelante, pero R ya posee funciones que nos permiten realizar este tipo de operaciones: `colSums`, `rowSums`, `colMeans`, `rowMeans`
+
+Las dos primeras funciones devuelven sumas por filas y columnas, las dos siguientes la media por filas y columnas
+
+```{r matriz6_1}
+
+colSums(matriz_1)
+
+rowSums(matriz_1)
+
+colMeans(matriz_1)
+
+rowMeans(matriz_1)
+
+```
+
 
 ::: {.callout-tip title="Funciones de álgebra lineal"}
 
@@ -814,3 +1062,122 @@ arreglo_1[2,1:2,1]
 ```
 
 En el trabajo práctico, en muchas ocasiones se suelen colapsar más de dos dimensiones en una matriz, usando el llamado formato *long*, del cual hablaremos en el siguiente módulo
+
+# Listas
+
+Hasta este punto hemos tratado estructuras de datos que solo son capaces de almacenar datos homogéneos, es decir, del mismo tipo.
+
+En el trabajo diario con datos nos enfrentamos a conjuntos de datos heterogéneos. Una observación (un cliente potencial por ejemplo) esta caracterizado por un conjunto de dimensiones: edad, género, ingresos, zona en la que vive, etc. Las matrices nos permiten almacenar datos con más de una dimensión, si entendemos una fila como una observación y las columnas las características de dicha observación, pero volviendo al ejemplo del cliente potencial, la edad y el ingreso son variables numéricas mientras que el género es un carácter (o variable categórica) asi como la direccción del cliente. Debido a que estamos tratando con variables con tipos distintos, las matrices no son estructuras de datos que nos permitan manejar esta información.
+
+En R, la estructura de datos que nos permite manejar datos de distinto tipo, son las **listas**.
+
+Las listas se crean con la función `list`
+
+Vamos a crear una lista con varios elementos que ya hemos creado anteriormente
+
+```{r list}
+
+lista1 <- list(
+  vector = vector_6,
+  matriz = A,
+  nombres = c("Kamal", "Romero"),
+  logico =  vector_6 > 5
+  )
+
+lista1
+
+
+```
+
+Observamos que hemos podido almacenar en una misma estructura de datos un vector y una matriz numérica, un vector de carácteres y un vector lógico
+
+Hay varias formas para acceder a los elementos de una lista. Empezaremos con una función (si, es un función) que se usará mucho posteriormente, `$`
+
+```{r listas2}
+
+lista1$vector
+
+lista1$matriz
+
+lista1$nombres
+
+lista1$logico
+
+```
+
+Podemos emplear lo aprendido hasta ahora para seleccionar elementos de cada uno de los elementos de la lista
+
+```{r listas2_1}
+
+lista1$vector[c(1,3)]
+
+lista1$matriz[1:3,2]
+
+lista1$nombres[2]
+
+lista1$logico[lista1$logico == TRUE]
+
+```
+
+Existen otras formas para accceder a los elementos de una lista que en ocasiones causan confusión. Con los vectores y matrices seleccionabamos elementos usando `[`. Probemos con las listas.
+
+Al igual que con los vectores y matrices, se puede acceder a los elementos por posición y nombre
+
+
+```{r listas3}
+
+lista1[1]
+
+lista1["matriz"]
+
+lista1[4]
+
+```
+
+Comparemos que estamos extrayendo cuando usamos `$` y cuando usamos `[`
+
+```{r listas4}
+
+class(lista1$matriz)
+
+class(lista1["matriz"])
+
+```
+
+En el primer caso extraemos el objeto tal cual, mientras que en el segundo obtenemos una lista cuyo único elemento es el objeto.
+
+Si deseamos extraer el objeto como tal, tenemos que usar `[[` (he dicho antes que causaba confusión)
+
+```{r lista5}
+
+lista1[["matriz"]]
+
+class(lista1[["matriz"]])
+
+```
+
+Una distinción didáctica entre `[` y `[[` puede verse en este [ejemplo](https://es.r4ds.hadley.nz/20-vectors.html#listas-de-condimentos) de este [libro](https://es.r4ds.hadley.nz/) muy recomendable para los que se inician con R.
+
+::: {.callout-tip title="Funciones para acceder a elementos de objetos en R"}
+
+Utilizar la ayuda para determinar que hacen las siguientes funciones
+
+`$`, `[`, `[[`
+
+:::
+
+
+Al igual que con los vectores atómicos, es posible añadir nuevos elementos a una lista y substituir elementos existentes
+
+```{r lista6}
+
+lista1[[3]] <- "Romero"
+
+lista1$lista <- list(1:5, letters[1:3], rep(x = TRUE, 5))
+
+lista1
+
+```
+
+Observamos que una lista puede contener otras listas.
+

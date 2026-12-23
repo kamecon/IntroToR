@@ -49,20 +49,26 @@ website:
         menu:
         - text: "¿Cómo crear un documento Quarto en RStudio?"
           href: materiales/1_ejercicios_intro.qmd
-        # - text: "Ejercicios 1: Tipos y variables"
-        #   href: materiales/2_ejercicios_variablesYtipos.qmd
-        # - text: "Descripción del conjunto de datos German Credit"
-        #   href: materiales/4_german_data.qmd
-        # - text: "Ejercicios 2: Data frames"
-        #   href: materiales/3_ejercicios_dataframes.qmd
-        # - text: "Ejercicios 3: "
-        #   href: materiales/4_ejercicios_structures.qmd
+        - text: "Ejercicios 1: Tipos y variables"
+          href: materiales/2_ejercicios_variablesYtipos.qmd
+        - text: "Descripción del conjunto de datos German Credit"
+          href: materiales/4_german_data.qmd
+        - text: "Ejercicios 2: Data frames"
+          href: materiales/3_ejercicios_dataframes.qmd
+        - text: "Ejercicios 3: Funciones y clases"
+          href: materiales/4_ejercicios_structures.qmd
       #   - text: "Data Engineering Exercises"
       #     href: materials/3_data_engineering-exercises.qmd
       #   - text: "Arrow In-Memory Workflow Exercises"
       #     href: materials/5_arrow_single_file-exercises.qmd
       #   - text: "Data Manipulation Part II Exercises"
       #     href: materials/4_data_manipulation_2-exercises.qmd
+      - text: Ejercicios de Feedback
+        menu:
+        - text: "Parte 1"
+          href: materiales/feedbackR2027.qmd
+        - text: "Parte 2"
+          href: materiales/5_ejercicio_red_neuronal.qmd
 
 
 format:

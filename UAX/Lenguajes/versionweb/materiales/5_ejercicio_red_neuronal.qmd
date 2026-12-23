@@ -1,0 +1,148 @@
+---
+title: "Implementa una red neuronal de cero con R"
+format: html
+---
+
+<!-- **Tiempo estimado:** 35 minutos, más 10 minutos para la ampliación. -->
+
+<!-- Los chunks no se ejecutan automáticamente al renderizar porque contienen código pendiente de completar. Puedes ejecutarlos manualmente en RStudio y, una vez resuelto el ejercicio, cambiar `eval: false` por `eval: true` en cada chunk para incluir sus resultados en el documento. -->
+
+Vas a programar el cálculo de las predicciones de una red neuronal con una entrada numérica y una capa oculta de tres neuronas.
+Trabajarás en R base con vectores, índices y funciones. Los pesos se dan de antemano para que puedas centrarte en cómo la red transforma cada valor de entrada en una predicción.
+
+## Introducción teórica: de la regresión a una red neuronal
+
+Podemos entender una red neuronal como una forma de combinar transformaciones de las variables de entrada para representar relaciones no lineales.
+
+Una regresión lineal con una entrada predice mediante una recta. Una regresión cúbica amplía esa idea combinando transformaciones de la entrada:
+
+$$
+\widehat{y}(x)=c_0+c_1x+c_2x^2+c_3x^3.
+$$
+
+En una red neuronal, las transformaciones también tienen parámetros ajustables. En este ejercicio, cada una de las tres **neuronas ocultas** recibe el mismo valor de entrada, lo multiplica por su propio peso y añade un término independiente o *sesgo*. Después aplica una función no lineal llamada **función de activación**:
+
+$$
+z_j=a_j+b_jx,
+\qquad h_j(x)=\sigma(z_j),
+\qquad j=1,2,3.
+$$
+
+Usaremos la sigmoide, una función con forma de S que transforma su argumento en un valor entre 0 y 1. Los parámetros de cada neurona modifican la posición y la pendiente de esa transición. Las neuronas forman una *capa oculta* porque sus activaciones son cálculos intermedios, no la respuesta observada.
+
+La **capa de salida** combina esas tres transformaciones mediante otros pesos y un sesgo:
+
+$$
+\widehat{y}(x)=\mathrm{sesgo}
++\beta_1h_1(x)+\beta_2h_2(x)+\beta_3h_3(x).
+$$
+
+Así, tanto la cúbica como la red suman componentes ponderados; la diferencia es que la red permite ajustar también la forma de sus componentes. La activación no lineal es esencial: sin ella, encadenar estas operaciones lineales y sesgos solo produciría otra recta. Aquí la salida es lineal, adecuada para una respuesta numérica, y no se aplica una segunda sigmoide.
+
+<!-- **Entrenar** la red consiste en ajustar sus pesos y sesgos para reducir un error de predicción. **Predecir** consiste en recorrer esos cálculos con los parámetros ya fijados. Esta práctica se centra en predecir: implementarás los cálculos y compararás la curva obtenida con una regresión cúbica, sin entrenar la red. -->
+
+<!-- Fuente: sección 30.1, *Neural Network — The Idea*, del capítulo enlazado al final del documento. Esta introducción es una síntesis adaptada al ejercicio. -->
+
+## 1. Genera y observa los datos
+
+Ejecuta este bloque. `seq()` genera 200 valores ordenados entre 0 y 1. La función `sin()` crea una señal que sube y baja, y `rnorm()` añade ruido. La semilla permite repetir la simulación.
+
+```{r}
+#| label: generar-datos
+#| eval: false
+set.seed(1)
+n <- 200
+x <- seq(0, 1, length.out = n)
+x_desplazado <- x + 0.2
+y <- sin(12 * x_desplazado) / x_desplazado + rnorm(n, sd = 0.5)
+
+plot(x, y, pch = 16, col = "grey60", main = "Datos simulados")
+```
+
+## 2. Programa la función sigmoide
+
+La sigmoide transforma un número $z$ en un valor entre 0 y 1. Su fórmula es $1/(1+e^{-z})$. En R, escribe $e^{-z}$ como `exp(-z)` y usa paréntesis para agrupar el denominador.
+
+Completa la función. R aplicará las operaciones a cada posición si le pasas un vector.
+
+```{r}
+#| label: funcion-sigmoide
+#| eval: false
+sigmoide <- function(z) {
+  # Complete el código con la expresión de la sigmoide.
+  
+}
+
+round(sigmoide(c(-2, 0, 2)), 4)
+```
+
+La comprobación debe dar, en orden, `0.1192`, `0.5000` y `0.8808`.
+
+## 3. Construye la red
+
+Cada neurona tiene su propio término independiente `a[j]` y su propio peso de entrada `b[j]`. Para la neurona `j`, calcula primero `z = a[j] + b[j] * x` y luego su activación `h = sigmoide(z)`. Cada activación es un vector con un valor por observación.
+
+La salida suma las tres activaciones ponderadas por `beta[1]`, `beta[2]` y `beta[3]`, y añade una constante llamada `sesgo`. Haz la suma posición a posición, de modo que salga una predicción por cada valor de `x`.
+
+```{r}
+#| label: construir-red
+#| eval: false
+a <- c(1.5, 6.5, 2.5)
+b <- c(-20, -12, -5.5)
+beta <- c(13, 20, -32)
+sesgo <- 2.5
+
+red <- function(x, a, b, beta, sesgo) {
+  h1 <- sigmoide(a[1] + b[1] * x)
+  h2 <-   # Completa el código de la segunda activación.
+  h3 <-   # Completa el código de la tercera activación.
+
+  prediccion <- # Combina las tres activaciones y el sesgo.
+  return(prediccion)
+}
+
+round(red(c(0, 0.5, 1), a, b, beta, sesgo), 4)
+pred_red <- red(x, a, b, beta, sesgo)
+length(pred_red)
+```
+
+En la primera comprobación deben salir `3.5259`, `0.9415` y `1.0638`. En la segunda deben salir 200 predicciones. ¿Cómo puede la red producir valores mayores que 1 si cada activación está entre 0 y 1?
+
+## 4. Compara la red con una curva cúbica
+
+Ejecuta el siguiente ajuste de referencia. `lm()` ajusta una regresión con los términos `x`, `x^2` y `x^3`. Dentro de la fórmula, `I()` indica que las potencias se calculan como operaciones aritméticas. `predict()` devuelve los valores ajustados en las observaciones usadas por `lm()`. Como `x` está ordenado, `lines()` une las predicciones de izquierda a derecha.
+
+```{r}
+#| label: comparar-curvas
+#| eval: false
+modelo_cubico <- lm(y ~ x + I(x^2) + I(x^3))
+pred_cubica <- predict(modelo_cubico)
+
+plot(x, y, pch = 16, col = "grey60",
+     ylim = range(y, pred_red, pred_cubica),
+     main = "Red neuronal y regresión cúbica")
+lines(x, pred_cubica, col = "steelblue", lwd = 2)
+lines(x, pred_red, col = "firebrick", lwd = 2)
+legend("topright", legend = c("Cúbica", "Red neuronal"),
+       col = c("steelblue", "firebrick"), lwd = 2)
+```
+
+<!-- 1. Calcula el error cuadrático medio (ECM) de las dos curvas. Para cada una, resta las predicciones a `y`, eleva las diferencias al cuadrado y calcula su media con `mean()`. -->
+<!-- 2. Indica qué curva tiene menor ECM en esta muestra y señala un tramo del gráfico donde se aprecie la diferencia. Recuerda que los dos errores se calculan sobre las mismas 200 observaciones y describen el ajuste en esa muestra. -->
+<!-- 3. Crea una copia de `beta`, pon su tercer elemento a cero y vuelve a llamar a `red()` con esa copia. Añade la nueva curva a un segundo gráfico de los datos. Usa `ylim = range(y, pred_sin3)` si guardas las nuevas predicciones en `pred_sin3`. Explica qué le ocurre a la contribución de la tercera neurona y cómo cambia la curva. -->
+
+<!-- **Entrega:** Incluye en tu cuaderno Quarto las dos funciones, los gráficos, los valores del ECM y respuestas breves a las preguntas. -->
+
+<!-- ## Ampliación opcional: predice con los pesos ajustados del libro -->
+
+<!-- En el capítulo, los autores ajustan la red con el paquete `neuralnet` y muestran sus pesos. Aquí tienes los valores publicados para que puedas reutilizar tu función `red()` en R base. -->
+
+<!-- | Neurona | Término independiente `a` | Peso de entrada `b` | Peso de salida `beta` | -->
+<!-- | --- | ---: | ---: | ---: | -->
+<!-- | 1 | 1.262530 | -18.959370 | 13.032092 | -->
+<!-- | 2 | 6.599773 | -12.246650 | 19.923742 | -->
+<!-- | 3 | 2.504890 | -5.700564 | -32.173264 | -->
+
+<!-- El sesgo de salida es `2.407654`. Crea los tres vectores a partir de la tabla y calcula otra predicción para el mismo `x`. Añade esa curva al gráfico de comparación y calcula su ECM. ¿Qué cambió en tu llamada a la función y en qué parte del gráfico se aprecia mejor el efecto? -->
+
+<!-- La práctica adapta la sección 30.1 del libro con una cuadrícula regular de valores de `x` y pesos simplificados en el ejercicio principal. [Neural Networks & Deep Learning, Causal Inference and Machine Learning](https://www.causalmlbook.com/neural-networks-deep-learning.html#neural-network---the-idea). -->

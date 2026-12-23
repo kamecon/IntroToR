@@ -165,7 +165,7 @@ mtcars[ , c("cyl", "hp", "am")]
 
 ```
 
-Asimismo, podemos inspeccionar una columna de data frame escribiendo el nombre del mismo seguido de un signo `$` y el nombre de la columna
+Asimismo, podemos inspeccionar una columna de data frame usando la función `$` y el nombre de la columna, ya que los data frames son listas
 
 La ventaja de este método es que los nombres de la columna se autocompletan
 
@@ -186,6 +186,15 @@ mtcars[1:3, 4:5]
 mtcars[c(1,3,5), c(1,4,6)]
 
 ```
+
+Combinando la selección de filas por posición y columnas por nombre
+
+```{r df17_1}
+
+mtcars[c(1,3,5), c("cyl", "hp", "am")]
+
+```
+
 
 Podemos construir una tabla nueva a partir de esta sub-tabla, asignando la última a un nombre
 
@@ -228,7 +237,7 @@ mtcars[mtcars$cyl == 6, ]
 
 ```
 
-Lo podemos complicar
+Lo podemos complicar. Que se cumplan ambas condiciones se cumplen de manera simultanea
 
 ```{r df23}
 
@@ -236,15 +245,29 @@ mtcars[mtcars$cyl == 6 & mtcars$mpg > 18, ]
 
 ```
 
-Le hemos pedido a R que nos muestre los datos de la tabla que corresponden a los modelos de coches "A" y que el número de solicitudes sea mayor o igual a 100
-
-Ambas condiciones se cumplen de manera simultanea
+O que se cumpla ya sea una condición, o la otra
 
 ```{r df23_1}
 
 mtcars[mtcars$cyl == 6 | mtcars$mpg > 18, ]
 
 ```
+
+Todas las operaciones de selección de elementos de un data frames que hemos expuesto pueden llevarse a cabo usando la función `subset`
+
+El argumento `x` es el data frame que deseamos filtrar, el criterio de la selección de filas lo introducimos en el argumento `subset` y las columnas a seleccionar en `select`
+
+```{r subset}
+
+subset(x = mtcars, subset = mpg > 18)
+
+subset(x = mtcars, select = c("cyl", "hp", "am"))
+
+subset(x = mtcars, subset = mpg > 18, select = c("cyl", "hp", "am"))
+
+
+```
+
 
 ## Crear nuevas columnas
 
@@ -286,6 +309,30 @@ En orden descendente
 mtcars[order(-mtcars$mpg), ]
 
 ```
+
+## Partición de un data frame
+
+En algunos casos, es útil crear varios data frames a partir de uno inicial usando como criterio de partición una variable categórica. Llevaremos esto a cabo con la función `split`
+
+La función debe tener mínimo dos argumentos: el data frame de partida y el criterio de partición que debe ser una columna del data frame que representa una variable categórica
+
+```{r split}
+
+cilindros <- split(x = mtcars, f = mtcars$cyl)
+
+cilindros
+
+```
+El resultado de esta operación es una lista
+
+```{r split2}
+
+class(cilindros)
+
+typeof(cilindros)
+
+```
+
 
 
 # Estadísticas descriptivas
