@@ -12,9 +12,11 @@ editor: source
 
 El `data.frame` será uno de los objetos que más utilizaremos en R para el análisis de datos.
 
-Los data frames son *tablas* o arreglos rectangulares, podemos tratarlos como si fueran una hoja de Excel en la cual organizamos los datos que deseamos analizar.
+Los data frames son *tablas* o arreglos rectangulares en los que podemos almacenar **datos heterógeneos**, podemos tratarlos como si fueran una hoja de Excel en la cual organizamos los datos que deseamos analizar.
 
 Al igual que en Excel, podemos hacer cálculos con las tablas, crear nuevas columnas (variables), realizar análisis estadísticos, etc.
+
+Formalmente hablando, los data frames son **listas de vectores** de igual longitud. **Por lo que todo lo que hemos aprendido en las secciones anteriores, es aplicable a los data frames**
 
 
 ## Inspeccionar los datos
@@ -22,7 +24,6 @@ Al igual que en Excel, podemos hacer cálculos con las tablas, crear nuevas colu
 Por lo general, solemos inspeccionar los datos de una tabla para familiarizarnos con ellos y ver que tipo de análisis podemos realizar con ellos.
 
 Vamos a usar uno de los conjuntos de datos que ya viene en la instalación básica de R, `mtcars`
-
 
 Podemos abrir una versión amigable de la tabla en RStudio
 
@@ -310,7 +311,7 @@ mtcars[order(-mtcars$mpg), ]
 
 ```
 
-## Partición de un data frame
+## Partición de un data frame {#sec-split}
 
 En algunos casos, es útil crear varios data frames a partir de uno inicial usando como criterio de partición una variable categórica. Llevaremos esto a cabo con la función `split`
 
@@ -333,6 +334,17 @@ typeof(cilindros)
 
 ```
 
+Cada elemento de la lista es un data frame que corresponde a la dimensión que hemos usado para particionar, en este caso, un data frame por cada número de cilindros de los vehículos.
+
+Para acceder a cada data frame, usamos las funciones de selección que se han trabajado en la sección de [Listas](03_vectors.qmd#sec-listas)
+
+```{r split3}
+
+cilindros$`6`
+
+cilindros[["4"]]
+
+```
 
 
 # Estadísticas descriptivas
