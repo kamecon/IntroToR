@@ -1063,7 +1063,7 @@ arreglo_1[2,1:2,1]
 
 En el trabajo práctico, en muchas ocasiones se suelen colapsar más de dos dimensiones en una matriz, usando el llamado formato *long*, del cual hablaremos en el siguiente módulo
 
-# Listas
+# Listas {#sec-listas}
 
 Hasta este punto hemos tratado estructuras de datos que solo son capaces de almacenar datos homogéneos, es decir, del mismo tipo.
 
