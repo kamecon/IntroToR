@@ -307,7 +307,7 @@ El nombre de la función debe ser informativo (ver estos [consejos](https://es.r
 
 EL cuerpo de la función es el código que deseamos re utilizar
 
-Los argumentos son las variables (pueden ser de cualquier tipo: vectores, matrices, dtataframes, etc.) que necesita el cuerpo para poder ejecutar el código
+Los argumentos son las variables (pueden ser de cualquier tipo: vectores, matrices, dtataframes, etc.) que necesita el cuerpo de la función para poder ejecutar el código
 
 Implementamos nuestro ejemplo
 
@@ -387,7 +387,16 @@ Estas funciones combinan dos conceptos previamente discutidos: las funciones per
 
 Estas funciones minimizan la necesidad de crear un bucle explícito, lo que hace que el código sea más conciso y eficiente.
 
-Con `lapply()`, puedes aplicar una función a cada elemento de una lista y obtener como resultado otra lista.
+Con `lapply()`, puedes aplicar una función a cada elemento de una lista (ver la siguiente imagen) y obtener como resultado otra lista.
+
+::: {#fig-lapply}
+![](https://book.stat385.org/img/lapply.png)
+
+Funciones Apply [Fuente](https://book.stat385.org/iteration.html). 
+
+:::
+
+
 
 ```{r apply01}
 
@@ -412,6 +421,45 @@ normalized_vector03 <- sapply(datos_entrada, normalizar, datos = datos_1)
 normalized_vector03
 
 ```
+
+::: {.callout-tip title="Función `vapply`"}
+
+Busque en la ayuda la función `vapply`. Intente obtener el mismo resultado que la función `sapply` en el ejemplo anterior
+
+:::
+
+Los ejemplos anteriores podrían haberse hecho de manera vectorizada aplicando la función a un vector, el siguiente ejemplo presenta un caso más complejo de vectorizar usando solo funciones y vectores.
+
+Usamos el ejemplo de la sección de [particionar data frames](05_dataFrames.qmd#sec-split), en el cual hemos creado tres nuevos data frames a partir del data frame `mtcars`, donde cada data frame contenía la información correspondiente a coches de distinta cilindrada.
+
+```{r splitlap1}
+
+cilindros <- split(x = mtcars, f = mtcars$cyl)
+
+cilindros
+
+```
+
+Supongamos que deseamos estimar un modelo lineal para cada grupo de coches según su número de cilindros, tenemos una lista donde cada elemento es un data frame que corresponde a los coches de 4, 6 y 8 cilindros.
+
+Podemos usar la función `lapply` para ejecutar la función `lm` a cada elemento de la lista, que en este caso es un data frame
+
+```{r splitlap2}
+
+modelos <- lapply(
+  X = cilindros,
+  FUN = function(X) {
+    lm(formula = mpg ~ hp + wt + drat, data = X) |> 
+      summary()
+    } 
+  )
+
+modelos
+
+
+```
+
+Acá vemos de manera explícita los argumentos de la función `lapply`: `X` es el vector o lista al que se desea aplicar una función, `FUN` es la función que deseamos aplicar
 
 No podremos cubrir en detalle el alcance completo de estas funciones y sus diversas aplicaciones en este curso.
 
